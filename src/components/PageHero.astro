@@ -1,28 +1,56 @@
 ---
+// Inner-page header: title (with an optional underlined word), intro and a
+// round photo. `before` + `mark` + `after` build the title.
 import { url } from '../lib/url';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import type { PhotoSlot } from '../assets/photos';
 
 interface Props {
-  eyebrow?: string;
-  title: string;
+  crumb: string;
+  before?: string;
+  mark: string;
+  after?: string;
   intro?: string;
+  photo?: PhotoSlot;
+  photoLabel?: string;
 }
-const { eyebrow, title, intro } = Astro.props;
+const { crumb, before = '', mark, after = '', intro, photo, photoLabel = 'Hospital photo' } = Astro.props;
 ---
 
-<section class="page-hero">
-  <div class="container">
+<section class:list={['page-hero', { 'page-hero-plain': !photo }]}>
+  <div class="container page-hero-grid">
+    <div class="page-hero-copy">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={url('/')}>Home</a></li>
+          <li><span aria-current="page">{crumb}</span></li>
+        </ol>
+      </nav>
+      <h1>{before}<span class="mark">{mark}</span>{after}</h1>
+      {intro && <p class="lead">{intro}</p>}
+      <slot />
+      {
+        photo && (
+          <div class="btn-row">
+            <a href={site.phone.href} class="btn btn-primary">
+              Call now <span class="btn-dot"><Icon name="phone" size={14} /></span>
+            </a>
+            <a href={url('/contact/')} class="link-arrow">
+              Contact us <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+            </a>
+          </div>
+        )
+      }
+    </div>
     {
-      eyebrow && (
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href={url('/')}>Home</a></li>
-            <li><span aria-current="page">{eyebrow}</span></li>
-          </ol>
-        </nav>
+      photo && (
+        <div class="page-hero-media">
+          <span class="dots" aria-hidden="true" />
+          <Photo slot={photo} label={photoLabel} shape="circle" eager />
+        </div>
       )
     }
-    <h1>{title}</h1>
-    {intro && <p class="lead">{intro}</p>}
-    <slot />
   </div>
 </section>

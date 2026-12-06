@@ -1,6 +1,7 @@
 ---
 // A photo slot. Shows the real photo when one is registered in
-// src/assets/photos/index.ts, otherwise a placeholder of the same shape.
+// src/assets/photos/index.ts, otherwise a soft placeholder of the same shape.
+// `shape`: rounded (default), arch (tall rounded top) or circle.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { photos, type PhotoSlot } from '../assets/photos';
@@ -11,19 +12,16 @@ interface Props {
   label: string;
   alt?: string;
   ratio?: string;
-  mobileRatio?: string;
+  shape?: 'rounded' | 'arch' | 'circle';
   eager?: boolean;
   class?: string;
 }
-const { slot, label, alt = label, ratio = '4 / 3', mobileRatio, eager = false, class: className } =
+const { slot, label, alt = label, ratio = '4 / 3', shape = 'rounded', eager = false, class: className } =
   Astro.props;
 const src = photos[slot] as ImageMetadata | null;
 ---
 
-<figure
-  class:list={['photo', className]}
-  style={`--ratio: ${ratio}; --ratio-mobile: ${mobileRatio ?? ratio};`}
->
+<figure class:list={['photo', `photo-${shape}`, className]} style={`--ratio: ${shape === 'circle' ? '1 / 1' : ratio};`}>
   {
     src ? (
       <Image
@@ -36,7 +34,7 @@ const src = photos[slot] as ImageMetadata | null;
       />
     ) : (
       <div class="photo-placeholder" role="img" aria-label={`Photo needed: ${label}`}>
-        <Icon name="image" size={32} />
+        <Icon name="image" size={30} />
         <span class="photo-label">Photo needed: {label}</span>
       </div>
     )

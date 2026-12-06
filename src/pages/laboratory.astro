@@ -1,27 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Photo from '../components/Photo.astro';
 import Todo from '../components/Todo.astro';
 import PageHero from '../components/PageHero.astro';
+import BookingBand from '../components/BookingBand.astro';
 import { site, labMenu, slug } from '../data/site';
 ---
 
 <Base title="Laboratory & Diagnostics">
-  <PageHero eyebrow="Laboratory" title="Laboratory & Diagnostics">
+  <PageHero crumb="Laboratory" mark="Laboratory" after=" & diagnostics" photo="lab-header" photoLabel="WMC laboratory">
     <Todo block text="Short introduction to the WMC laboratory." />
   </PageHero>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <Photo slot="lab-header" label="WMC laboratory" ratio="21 / 9" mobileRatio="16 / 9" eager />
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
+  <section class="section section-mist">
     <div class="container">
       <div class="lab-head">
-        <h2>Test menu</h2>
+        <div>
+          <p class="eyebrow">Test menu</p>
+          <h2>What we test for</h2>
+        </div>
         <div class="lab-search">
           <Icon name="search" size={18} />
           <label class="visually-hidden" for="lab-search">Search tests</label>
@@ -31,16 +28,18 @@ import { site, labMenu, slug } from '../data/site';
       <div class="lab-panels">
         {
           labMenu.map((group, i) => (
-            <details class="card lab-panel" id={slug(group.category)} open={i === 0}>
+            <details class="acc-item lab-panel" id={slug(group.category)} open={i === 0}>
               <summary>
-                <span class="card-icon"><Icon name="microscope" /></span>
-                {group.category}
+                <span class="acc-num">{i + 1}</span>
+                <span class="acc-title">{group.category}</span>
                 <span class="lab-count">{group.tests.length} tests</span>
-                <Icon name="chevron" class="lab-chevron" />
+                <span class="acc-chevron"><Icon name="chevron" size={16} /></span>
               </summary>
-              <ul class="lab-tests">
-                {group.tests.map((t, j) => <li style={`--i: ${j}`}>{t}</li>)}
-              </ul>
+              <div class="acc-body">
+                <ul class="lab-tests">
+                  {group.tests.map((t) => <li>{t}</li>)}
+                </ul>
+              </div>
             </details>
           ))
         }
@@ -48,23 +47,13 @@ import { site, labMenu, slug } from '../data/site';
       <p class="lab-empty" hidden data-lab-empty>
         No tests match your search. <a href={site.phone.href}>Call {site.phone.display}</a> to ask about it.
       </p>
-      <div style="margin-top:24px">
+      <div style="margin-top:28px">
         <Todo block text="Pricing note: show test prices, or ask patients to call for pricing (to be decided by the hospital)." />
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="card cta-band" data-reveal>
-        <span class="card-icon"><Icon name="flask" /></span>
-        <p>Call us to ask about a test.</p>
-        <div class="btn-row">
-          <a href={site.phone.href} class="btn btn-primary"><Icon name="phone" size={18} /> {site.phone.display}</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <BookingBand heading="Ask us about a test" />
 </Base>
 
 <script>
@@ -81,7 +70,7 @@ import { site, labMenu, slug } from '../data/site';
     const q = search.value.trim().toLowerCase();
     let matches = 0;
     panels.forEach((panel, i) => {
-      const inCategory = panel.querySelector('summary')!.textContent!.toLowerCase().includes(q);
+      const inCategory = panel.querySelector('.acc-title')!.textContent!.toLowerCase().includes(q);
       let shown = 0;
       panel.querySelectorAll('li').forEach((li) => {
         const hit = !q || inCategory || li.textContent!.toLowerCase().includes(q);
