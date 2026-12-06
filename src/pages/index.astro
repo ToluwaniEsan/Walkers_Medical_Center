@@ -3,123 +3,252 @@ import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import Todo from '../components/Todo.astro';
-import FlipCard from '../components/FlipCard.astro';
-import UrgentBanner from '../components/UrgentBanner.astro';
-import ContactStrip from '../components/ContactStrip.astro';
-import { site, services, whyChoose, facilities, promise, labMenu, slug } from '../data/site';
+import BookingBand from '../components/BookingBand.astro';
+import { site, about, promise, whyChoose, services, units, labMenu, slug } from '../data/site';
 
-const labTotal = labMenu.reduce((n, g) => n + g.tests.length, 0);
+const testCount = labMenu.reduce((n, g) => n + g.tests.length, 0);
+
+const steps = [
+  { icon: 'phone', title: 'Call ahead', text: `Ring our 24-hour line on ${site.phone.display} so our team can prepare for you.` },
+  { icon: 'pin', title: 'Visit a branch', text: 'Come to our Ile-Ife or Ede branch, whichever is closer to you.' },
+  { icon: 'stethoscope', title: 'See our team', text: 'A doctor assesses you, with tests from our laboratory if needed.' },
+  { icon: 'calendar', title: 'Follow-up care', text: 'We check in after treatment to keep your recovery on track.' },
+];
+
+const stats = [
+  { value: '24/7', label: 'Urgent phone line' },
+  { value: String(site.locations.length), label: 'Branches in Osun State' },
+  { value: String(units.length), label: 'Hospital units' },
+];
 ---
 
 <Base title={site.shortName}>
+  <!-- Hero -->
   <section class="hero">
     <div class="container hero-grid">
-      <div class="hero-card glass" data-reveal>
+      <div class="hero-copy">
         <p class="eyebrow">Ile-Ife &amp; Ede, Osun State</p>
-        <h1>{site.shortName}<span class="hero-sub">&amp; Orthopaedic Specialist Hospital</span></h1>
-        <p class="hero-motto">“{site.motto}”</p>
-        <p class="muted">{site.hours.summary}. {site.hours.notes[0]}</p>
+        <h1>Arise and <span class="mark mark-blue">walk</span> again</h1>
+        <p class="lead">
+          Affordable, quality orthopaedic and general medical care, with 24-hour services, modern diagnostics and a
+          compassionate team.
+        </p>
         <div class="btn-row">
-          <a href={site.phone.href} class="btn btn-primary"><Icon name="phone" size={18} /> Call now</a>
-          <a href={url('/contact/')} class="btn btn-ghost"><Icon name="calendar" size={18} /> Book an appointment</a>
-          <a href={site.locations[0].directions} class="btn btn-ghost" rel="noopener"><Icon name="pin" size={18} /> Get directions</a>
+          <a href={site.phone.href} class="btn btn-primary btn-hatch">
+            Call now <span class="btn-dot"><Icon name="phone" size={14} /></span>
+          </a>
+          <a href={url('/services/')} class="link-arrow">
+            Our services <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+          </a>
         </div>
       </div>
-      <Photo slot="home-hero" label="Hospital exterior or care team" ratio="16 / 9" mobileRatio="3 / 2" class="hero-photo" eager />
-    </div>
-  </section>
-
-  <UrgentBanner />
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Our services</h2>
-      </div>
-      <div class="grid flip-grid">
-        {
-          services.map((s) => (
-            <FlipCard title={s.title} icon={s.icon}>
-              <p>{s.description}</p>
-            </FlipCard>
-          ))
-        }
-      </div>
-      <p class="section-more"><a href={url('/services/')} class="btn btn-ghost">All services <Icon name="arrow" size={18} class="btn-arrow" /></a></p>
-    </div>
-  </section>
-
-  <section class="section section-mist">
-    <div class="container">
-      <div class="section-head">
-        <h2>Why choose Walkers</h2>
-      </div>
-      <div class="grid flip-grid flip-grid-4">
-        {
-          whyChoose.map((w) => (
-            <FlipCard title={w.title} icon={w.icon} class="flip-round">
-              <p>{w.text}</p>
-            </FlipCard>
-          ))
-        }
+      <div class="hero-media">
+        <span class="hero-arch" aria-hidden="true"></span>
+        <Photo slot="home-hero" label="Hospital exterior or care team" shape="arch" ratio="4 / 5" eager class="hero-photo" />
+        <div class="float-card" data-reveal>
+          <p class="float-card-title">Find a branch</p>
+          <ul>
+            {
+              site.locations.map((loc) => (
+                <li>
+                  <a href={loc.directions} rel="noopener">
+                    <span class="float-icon"><Icon name="pin" size={18} /></span>
+                    <span>
+                      <strong>{loc.name}</strong>
+                      <small>Get directions</small>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href={site.phone.href}>
+                <span class="float-icon float-icon-red"><Icon name="clock" size={18} /></span>
+                <span>
+                  <strong>{site.hours.summary}</strong>
+                  <small>{site.phone.display}</small>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split">
-      <Photo slot="about-gallery-1" label="Diagnostic equipment or ward" ratio="4 / 3" />
-      <div data-reveal>
-        <h2>Facilities &amp; care</h2>
-        <p class="lead">{facilities}</p>
-        <a href={url('/about/')} class="btn btn-ghost">About us <Icon name="arrow" size={18} class="btn-arrow" /></a>
+  <!-- Steps, on a soft curved backdrop that runs into the about section -->
+  <div class="soft-wave">
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">Getting care</p>
+          <h2>Four simple steps<br />to see our team</h2>
+        </div>
+        <ol class="steps">
+          {
+            steps.map((s) => (
+              <li class="step" data-reveal>
+                <span class="step-icon"><Icon name={s.icon} size={26} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-mist">
-    <div class="container">
-      <div class="section-head section-head-center">
-        <h2>Laboratory &amp; diagnostics</h2>
-        <p class="lead">{labTotal} tests across haematology, chemistry and microbiology.</p>
-      </div>
-      <div class="grid lab-cats">
-        {
-          labMenu.map((group) => (
-            <a href={url(`/laboratory/#${slug(group.category)}`)} class="card card-hover lab-cat" data-reveal>
-              <span class="card-icon"><Icon name="microscope" /></span>
-              <h3>{group.category}</h3>
-              <p class="lab-cat-count">{group.tests.length} tests</p>
-              <span class="lab-cat-link">View tests <Icon name="arrow" size={16} class="btn-arrow" /></span>
+    <!-- About -->
+    <section class="section">
+      <div class="container split">
+        <div data-reveal>
+          <h2 class="h1-size"><span class="mark">Who</span> we are</h2>
+          <p class="lead">{about}</p>
+          <div class="btn-row">
+            <a href={url('/about/')} class="btn btn-outline-red">
+              More about us <span class="btn-dot"><Icon name="arrow" size={14} /></span>
             </a>
+          </div>
+        </div>
+        <div class="collage">
+          <span class="dots dots-br" aria-hidden="true"></span>
+          <Photo slot="about-who-we-are" label="Hospital building or team" ratio="4 / 3" class="collage-a" />
+          <Photo slot="home-about-2" label="Doctor with a patient" ratio="3 / 4" class="collage-b" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Stats + why choose us -->
+  <section class="section">
+    <div class="container split split-wide-right">
+      <div class="stats-card" data-reveal>
+        {
+          stats.map((s) => (
+            <div class="stat">
+              <span class="stat-value">{s.value}</span>
+              <span class="stat-label">{s.label}</span>
+            </div>
           ))
         }
+        <div class="stat">
+          <span class="stat-value">{testCount}</span>
+          <span class="stat-label">Lab tests on our menu</span>
+        </div>
       </div>
-      <p class="lab-cats-cta"><a href={url('/laboratory/')} class="btn btn-primary">See all tests <Icon name="arrow" size={18} class="btn-arrow" /></a></p>
+      <div data-reveal>
+        <p class="eyebrow">Why choose us</p>
+        <h2 class="h1-size">Care you can trust</h2>
+        <p class="lead">{promise}</p>
+        <ul class="check-list">
+          {
+            whyChoose.map((w) => (
+              <li>
+                <span class="check-icon"><Icon name={w.icon} size={18} /></span>
+                <span><strong>{w.title}</strong>{w.text && <small>{w.text}</small>}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
+  <!-- Services -->
+  <section class="section">
+    <div class="container services-split">
+      <div class="services-intro" data-reveal>
+        <p class="eyebrow">Our services</p>
+        <h2 class="h1-size">Care for bones, joints and the whole family</h2>
+        <p class="lead">From orthopaedic surgery to antenatal visits, our team covers the care most families need, close to home.</p>
+        <a href={url('/services/')} class="link-arrow">
+          See all services <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+        </a>
+      </div>
+      <div class="tile-columns">
+        <div class="tile-col">
+          {
+            services.filter((_, i) => i % 2 === 0).map((s) => (
+              <a href={url('/services/')} class="tile" data-reveal>
+                <span class="tile-icon"><Icon name={s.icon} size={26} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.description}</p>
+              </a>
+            ))
+          }
+        </div>
+        <div class="tile-col tile-col-offset">
+          {
+            services.filter((_, i) => i % 2 === 1).map((s) => (
+              <a href={url('/services/')} class="tile" data-reveal>
+                <span class="tile-icon"><Icon name={s.icon} size={26} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.description}</p>
+              </a>
+            ))
+          }
+        </div>
+        <span class="dots dots-under" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Laboratory -->
   <section class="section">
     <div class="container split">
+      <div class="lab-media">
+        <span class="dots dots-bl" aria-hidden="true"></span>
+        <Photo slot="home-lab" label="Laboratory scientist at work" ratio="1 / 1" />
+      </div>
       <div data-reveal>
+        <h2 class="h1-size">Laboratory <span class="mark">tests</span></h2>
+        <p class="lead">Blood, chemistry and microbiology tests on site, so our doctors can reach an accurate diagnosis quickly.</p>
+        <div class="accordion">
+          {
+            labMenu.map((group, i) => (
+              <details class="acc-item" open={i === 0}>
+                <summary>
+                  <span class="acc-num">{i + 1}</span>
+                  <span class="acc-title">{group.category}</span>
+                  <span class="acc-chevron"><Icon name="chevron" size={16} /></span>
+                </summary>
+                <div class="acc-body">
+                  <p>{group.tests.join(', ')}.</p>
+                  <a href={url(`/laboratory/#${slug(group.category)}`)} class="link-arrow">
+                    View {group.category.toLowerCase()} tests <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+                  </a>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature blocks -->
+  <section class="section">
+    <div class="container blocks">
+      <a href={url('/services/')} class="block block-blue block-tall" data-reveal>
+        <h2>Orthopaedic specialists</h2>
+        <p>Consultations and surgery for bones, joints and muscles.</p>
+        <span class="shapes shapes-a" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="block-arrow"><Icon name="arrow" size={22} /></span>
+      </a>
+      <a href={site.phone.href} class="block block-red" data-reveal>
+        <h2>24-hour urgent line</h2>
+        <p>{site.phone.display}. Call ahead so we can prepare.</p>
+        <span class="shapes shapes-b" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="block-arrow"><Icon name="arrow" size={22} /></span>
+      </a>
+      <a href={url('/outreach/')} class="block block-navy" data-reveal>
         <h2>Community outreach</h2>
-        <Todo block text="Short summary of WMC community outreach programmes." />
-        <p style="margin-top:20px"><a href={url('/outreach/')} class="btn btn-ghost">Our outreach <Icon name="arrow" size={18} class="btn-arrow" /></a></p>
-      </div>
-      <Photo slot="home-outreach" label="Community outreach event" ratio="4 / 3" />
+        <p>Taking care and health education into our communities.</p>
+        <span class="shapes shapes-c" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="block-arrow"><Icon name="arrow" size={22} /></span>
+      </a>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="promise glass" data-reveal>
-        <p class="eyebrow">Our promise</p>
-        <h2 class="promise-quote">“{site.motto}”</h2>
-        <p>{promise}</p>
-      </div>
-    </div>
-  </section>
-
-  <ContactStrip />
+  <BookingBand heading="Your recovery starts with one call" />
 </Base>

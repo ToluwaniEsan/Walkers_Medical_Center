@@ -1,0 +1,40 @@
+---
+// Blue band with a white booking card overlapping its lower edge.
+// Used at the foot of most pages.
+import { url } from '../lib/url';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'Ready to see a doctor?' } = Astro.props;
+---
+
+<section class="booking">
+  <div class="booking-band">
+    <div class="container booking-band-inner">
+      <p class="eyebrow eyebrow-light">Appointments</p>
+      <h2>{heading}</h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="booking-card" data-reveal>
+      <Photo slot="booking" label="Doctor or nurse at WMC" ratio="4 / 3" class="booking-photo" />
+      <div class="booking-body">
+        <h2>Book an appointment</h2>
+        <p class="muted">For now, appointments are booked by phone. Our line is open 24 hours, and you can also send us a message.</p>
+        <a href={site.phone.href} class="booking-phone"><Icon name="phone" size={22} /> {site.phone.display}</a>
+        <div class="btn-row">
+          <a href={site.phone.href} class="btn btn-primary">
+            Call to book <span class="btn-dot"><Icon name="phone" size={14} /></span>
+          </a>
+          <a href={url('/contact/#message')} class="link-arrow">
+            Send a message <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

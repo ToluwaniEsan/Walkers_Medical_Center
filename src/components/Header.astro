@@ -24,14 +24,14 @@ const path = Astro.url.pathname;
           ))
         }
       </ul>
+      <a href={site.phone.href} class="btn btn-outline nav-call">
+        Call {site.phone.display}
+        <span class="btn-dot"><Icon name="phone" size={14} /></span>
+      </a>
     </nav>
-    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" data-theme-toggle>
-      <Icon name="moon" size={20} class="icon-moon" />
-      <Icon name="sun" size={20} class="icon-sun" />
-    </button>
-    <a href={site.phone.href} class="btn btn-primary header-call">
-      <Icon name="phone" size={18} />
-      <span>Call</span>
+    <a href={site.phone.href} class="btn btn-outline header-call">
+      Call us
+      <span class="btn-dot"><Icon name="phone" size={14} /></span>
     </a>
     <button
       class="nav-toggle"

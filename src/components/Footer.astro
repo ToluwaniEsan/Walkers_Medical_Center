@@ -1,9 +1,8 @@
 ---
 import { url } from '../lib/url';
-import { nav, site } from '../data/site';
+import { nav, site, services } from '../data/site';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import Todo from './Todo.astro';
 const year = new Date().getFullYear();
 ---
 
@@ -12,49 +11,40 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <Logo inverse />
       <p class="footer-motto">“{site.motto}”</p>
+      <p class="footer-text">{site.hours.summary}. {site.hours.notes[0]}</p>
     </div>
-    <div>
-      <h2 class="footer-heading">Visit us</h2>
-      {
-        site.locations.map((loc) => (
-          <address class="footer-address">
-            <strong>{loc.name}</strong>
-            <br />
-            {loc.address}
-          </address>
-        ))
-      }
-    </div>
-    <div>
-      <h2 class="footer-heading">Contact</h2>
-      <ul class="footer-list">
-        <li><a href={site.phone.href}><Icon name="phone" size={18} /> {site.phone.display}</a></li>
-        <li><a href={`mailto:${site.email}`} class="footer-email"><Icon name="mail" size={18} /> {site.email}</a></li>
-        <li>
-          {
-            site.linkedin ? (
-              <a href={site.linkedin} rel="noopener">
-                <Icon name="linkedin" size={18} /> LinkedIn
-              </a>
-            ) : (
-              <span class="footer-muted">
-                <Icon name="linkedin" size={18} /> LinkedIn <Todo text="page link" />
-              </span>
-            )
-          }
-        </li>
-      </ul>
-    </div>
-    <nav aria-label="Footer" class="footer-pages">
-      <h2 class="footer-heading">Pages</h2>
+    <nav aria-label="Footer">
+      <h2 class="footer-heading">Hospital</h2>
       <ul class="footer-list">
         {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
         <li><a href={url('/privacy/')}>Privacy Policy</a></li>
       </ul>
     </nav>
+    <div>
+      <h2 class="footer-heading">Services</h2>
+      <ul class="footer-list">
+        {services.slice(0, 5).map((s) => <li><a href={url('/services/')}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-heading">Information</h2>
+      <ul class="footer-list footer-info">
+        {
+          site.locations.map((loc) => (
+            <li>
+              <Icon name="pin" size={18} />
+              <span><strong>{loc.name}:</strong> {loc.address}</span>
+            </li>
+          ))
+        }
+        <li><Icon name="phone" size={18} /><a href={site.phone.href}>{site.phone.display}</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`} class="footer-email">{site.email}</a></li>
+        {site.linkedin && <li><Icon name="linkedin" size={18} /><a href={site.linkedin} rel="noopener">LinkedIn</a></li>}
+      </ul>
+    </div>
   </div>
   <div class="container footer-bottom">
-    <p>© {year} {site.name}</p>
+    <p>© {year} {site.name}. All rights reserved.</p>
     <a href={url('/privacy/')}>Privacy Policy</a>
   </div>
 </footer>

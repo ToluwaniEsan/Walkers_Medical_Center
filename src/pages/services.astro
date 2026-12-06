@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Todo from '../components/Todo.astro';
 import PageHero from '../components/PageHero.astro';
-import FlipCard from '../components/FlipCard.astro';
+import BookingBand from '../components/BookingBand.astro';
 import { site, services } from '../data/site';
 
 const featured = services.find((s) => 'featured' in s && s.featured)!;
@@ -13,50 +13,62 @@ const others = services.filter((s) => s !== featured);
 ---
 
 <Base title="Services">
-  <PageHero eyebrow="Services" title="Our services">
+  <PageHero crumb="Services" before="Our " mark="services" photo="services-hero" photoLabel="Doctor with a patient">
     <Todo block text="One-line introduction to WMC services." />
   </PageHero>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <article class="card featured-service" data-reveal>
-        <Photo slot="services-featured" label="Orthopaedic consultation or theatre" ratio="4 / 3" eager />
-        <div class="featured-body">
-          <p class="chip"><Icon name="bone" size={16} /> Our specialty</p>
-          <h2 style="margin-top:16px">{featured.title}</h2>
-          <p class="lead">{featured.description}</p>
-          <p style="margin-top:20px"><a href={site.phone.href} class="btn btn-primary"><Icon name="phone" size={18} /> Call to book</a></p>
+  <!-- Featured -->
+  <section class="section">
+    <div class="container featured">
+      <div class="lab-media">
+        <span class="dots dots-bl" aria-hidden="true"></span>
+        <Photo slot="services-featured" label="Orthopaedic consultation or theatre" ratio="4 / 3" />
+      </div>
+      <div data-reveal>
+        <p class="chip"><Icon name="bone" size={16} /> Our specialty</p>
+        <h2>{featured.title}</h2>
+        <p class="lead">{featured.description}</p>
+        <div class="btn-row">
+          <a href={site.phone.href} class="btn btn-primary">
+            Call to book <span class="btn-dot"><Icon name="phone" size={14} /></span>
+          </a>
         </div>
-      </article>
+      </div>
     </div>
   </section>
 
+  <!-- All other services -->
   <section class="section section-mist">
     <div class="container">
-      <div class="section-head"><h2>More services</h2></div>
-      <div class="grid flip-grid">
+      <div class="section-head section-head-center">
+        <p class="eyebrow">What we offer</p>
+        <h2>More ways we can help</h2>
+      </div>
+      <div class="grid grid-3">
         {
           others.map((s) => (
-            <FlipCard title={s.title} icon={s.icon}>
+            <div class="card" data-reveal>
+              <span class="card-icon"><Icon name={s.icon} /></span>
+              <h3>{s.title}</h3>
               <p>{s.description}</p>
-              {s.icon === 'flask' && <p><a href={url('/laboratory/')}>See the test menu</a></p>}
-            </FlipCard>
+              {s.icon === 'flask' && (
+                <p style="margin-top:14px">
+                  <a href={url('/laboratory/')} class="link-arrow">
+                    See the test menu <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+                  </a>
+                </p>
+              )}
+            </div>
           ))
         }
+        <a href={site.phone.href} class="block block-red" data-reveal style="border-radius:var(--radius)">
+          <h2 style="font-size:1.4rem">Not sure what you need?</h2>
+          <p>Call {site.phone.display} and our team will guide you.</p>
+          <span class="block-arrow"><Icon name="arrow" size={22} /></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="card cta-band" data-reveal>
-        <span class="card-icon"><Icon name="phone" /></span>
-        <p>Speak with our team to learn which service is right for you.</p>
-        <div class="btn-row">
-          <a href={site.phone.href} class="btn btn-primary"><Icon name="phone" size={18} /> {site.phone.display}</a>
-          <a href={url('/contact/')} class="btn btn-ghost">Contact &amp; appointments</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <BookingBand />
 </Base>

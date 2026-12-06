@@ -3,84 +3,113 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import PageHero from '../components/PageHero.astro';
-import FlipCard from '../components/FlipCard.astro';
-import ContactStrip from '../components/ContactStrip.astro';
-import { site, about, promise, units } from '../data/site';
+import BookingBand from '../components/BookingBand.astro';
+import { site, about, promise, facilities, units, whyChoose } from '../data/site';
 import type { PhotoSlot } from '../assets/photos';
 
 const gallery = [1, 2, 3, 4, 5, 6].map((n) => `about-gallery-${n}` as PhotoSlot);
 ---
 
 <Base title="About us">
-  <PageHero eyebrow="About us" title="Who we are" />
+  <PageHero crumb="About us" before="About " mark="us" intro={about} photo="about-who-we-are" photoLabel="Hospital building or team" />
 
-  <section class="section" style="padding-top:0">
-    <div class="container split">
-      <div data-reveal>
-        <p class="lead">{about}</p>
-      </div>
-      <Photo slot="about-who-we-are" label="Hospital building or team" ratio="4 / 3" eager />
-    </div>
-  </section>
-
-  <section class="section section-mist">
-    <div class="container grid grid-2">
-      <div class="card" data-reveal>
-        <span class="card-icon"><Icon name="community" /></span>
-        <h2 class="h3">Our motto</h2>
-        <p style="font-size:1.5rem;font-weight:800;color:var(--blue)">“{site.motto}”</p>
-      </div>
-      <div class="card" data-reveal>
-        <span class="card-icon"><Icon name="heart" /></span>
-        <h2 class="h3">Our promise</h2>
-        <p class="lead">{promise}</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- Motto + promise -->
   <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>Our locations</h2></div>
-      <div class="grid grid-2">
-        <div class="card" data-reveal>
-          <span class="card-icon"><Icon name="building" /></span>
-          <h3>{site.locations[0].name}</h3>
-          <address class="muted">{site.locations[0].address}</address>
-          <p style="margin-top:16px"><a href={site.locations[0].directions} class="btn btn-ghost" rel="noopener"><Icon name="pin" size={18} /> Get directions</a></p>
-        </div>
-        <div class="card" data-reveal>
-          <span class="card-icon"><Icon name="building" /></span>
-          <h3>{site.locations[1].name}</h3>
-          <address class="muted">{site.locations[1].address}</address>
-          <p style="margin-top:16px"><a href={site.locations[1].directions} class="btn btn-ghost" rel="noopener"><Icon name="pin" size={18} /> Get directions</a></p>
-        </div>
+    <div class="container split">
+      <div class="quote-card" data-reveal>
+        <small>Our motto</small>
+        <p>“{site.motto}”</p>
+        <span class="shapes shapes-b" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">Our promise</p>
+        <h2>Care with <span class="mark">compassion</span></h2>
+        <p class="lead">{promise}</p>
+        <p class="lead">{facilities}</p>
       </div>
     </div>
   </section>
 
+  <!-- Values -->
   <section class="section section-mist">
     <div class="container">
-      <div class="section-head"><h2>Our units</h2></div>
-      <div class="grid flip-grid flip-grid-4">
+      <div class="section-head section-head-center">
+        <p class="eyebrow">What we stand for</p>
+        <h2>Why patients choose us</h2>
+      </div>
+      <div class="grid grid-4">
         {
-          units.map((u) => (
-            <FlipCard title={u.title} icon={u.icon}>
-              <p>{u.description}</p>
-            </FlipCard>
+          whyChoose.map((w) => (
+            <div class="card" data-reveal>
+              <span class="card-icon card-icon-red"><Icon name={w.icon} /></span>
+              <h3>{w.title}</h3>
+              {w.text && <p>{w.text}</p>}
+            </div>
           ))
         }
       </div>
     </div>
   </section>
 
+  <!-- Locations -->
   <section class="section">
     <div class="container">
-      <div class="section-head"><h2>Our facility</h2></div>
-      <div class="grid grid-3">
-        {gallery.map((slot, i) => <Photo slot={slot} label={`Facility photo ${i + 1}`} ratio="3 / 2" />)}
+      <div class="section-head">
+        <p class="eyebrow">Our locations</p>
+        <h2>Two branches in Osun State</h2>
+      </div>
+      <div class="grid grid-2">
+        {
+          site.locations.map((loc) => (
+            <div class="card" data-reveal>
+              <span class="card-icon"><Icon name="building" /></span>
+              <h3>{loc.name}</h3>
+              <address>{loc.address}</address>
+              <p style="margin-top:18px">
+                <a href={loc.directions} class="link-arrow" rel="noopener">
+                  Get directions <span class="link-arrow-dot"><Icon name="arrow" size={12} /></span>
+                </a>
+              </p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <ContactStrip />
+  <!-- Units -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head-center">
+        <p class="eyebrow">Our team</p>
+        <h2>The units behind your care</h2>
+      </div>
+      <div class="grid grid-4">
+        {
+          units.map((u) => (
+            <div class="card" data-reveal>
+              <span class="card-icon"><Icon name={u.icon} /></span>
+              <h3>{u.title}</h3>
+              <p>{u.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Facility -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our facility</p>
+        <h2>Inside Walkers Medical Center</h2>
+      </div>
+      <div class="gallery">
+        {gallery.map((slot, i) => <Photo slot={slot} label={`Facility photo ${i + 1}`} ratio="4 / 5" />)}
+      </div>
+    </div>
+  </section>
+
+  <BookingBand />
 </Base>
