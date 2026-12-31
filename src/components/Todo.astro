@@ -8,7 +8,7 @@ const { text, block = false } = Astro.props;
 ---
 
 {
-  block ? (
+  false && (block ? (
     <p class="todo todo-block">
       <span class="todo-tag">Content needed</span> {text}
     </p>
@@ -16,5 +16,5 @@ const { text, block = false } = Astro.props;
     <span class="todo">
       <span class="todo-tag">Content needed</span> {text}
     </span>
-  )
+  ))
 }
