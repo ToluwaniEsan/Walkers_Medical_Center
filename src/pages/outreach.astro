@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
@@ -12,37 +13,16 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => `outreach-gallery-${n}` as PhotoSl
 
 <Base title="Community Outreach">
   <PageHero crumb="Outreach" before="Community " mark="outreach" photo="home-outreach" photoLabel="Outreach programme">
-    <Todo block text="Introduction to WMC community outreach programmes." />
+    <p>We take care beyond our walls, bringing health checks, advice and screening to communities around Ile-Ife and Ede.</p>
   </PageHero>
 
   <section class="section section-mist">
     <div class="container">
       <div class="section-head section-head-center">
-        <p class="eyebrow">Past programmes</p>
+        <p class="eyebrow">Work with us</p>
         <h2>Care beyond our walls</h2>
-      </div>
-      <div class="grid grid-3">
-        {
-          [1, 2, 3].map((n) => (
-            <div class="card" data-reveal>
-              <span class="card-icon card-icon-red"><Icon name="community" /></span>
-              <h3>Programme {n}</h3>
-              <Todo block text="Name, date, place and a short summary." />
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Gallery</p>
-        <h2>Moments from our outreach</h2>
-      </div>
-      <div class="gallery">
-        {gallery.map((slot, i) => <Photo slot={slot} label={`Outreach photo ${i + 1}`} ratio="4 / 5" />)}
+        <p>Planning a health day for your church, school, workplace or community? Talk to us about bringing the WMC team to you.</p>
+        <p style="margin-top:20px"><a class="btn btn-primary" href={url('/contact/')}>Contact us</a></p>
       </div>
     </div>
   </section>

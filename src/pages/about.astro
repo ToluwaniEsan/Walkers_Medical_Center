@@ -5,9 +5,9 @@ import Photo from '../components/Photo.astro';
 import PageHero from '../components/PageHero.astro';
 import BookingBand from '../components/BookingBand.astro';
 import { site, about, promise, facilities, units, whyChoose } from '../data/site';
-import type { PhotoSlot } from '../assets/photos';
+import { photos, type PhotoSlot } from '../assets/photos';
 
-const gallery = [1, 2, 3, 4, 5, 6].map((n) => `about-gallery-${n}` as PhotoSlot);
+const gallery = [1, 2, 3, 4, 5, 6].map((n) => `about-gallery-${n}` as PhotoSlot).filter((s) => photos[s]);
 ---
 
 <Base title="About us">
